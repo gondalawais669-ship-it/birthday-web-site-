@@ -6,27 +6,27 @@ import { soundManager } from '../utils/audio';
 const DEFAULT_PHOTOS: MemoryPhoto[] = [
   {
     id: '1',
-    url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=800',
-    caption: 'Brilliant Software Engineer at Work 💻',
-    date: 'Code & Innovation',
+    url: '/assets/aistudio/IMGP1099_d360ae34.JPG',
+    caption: 'Javed Mir wearing a birthday hat 🥳',
+    date: 'Birthday Celebration',
   },
   {
     id: '2',
-    url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800',
-    caption: 'Teamwork & Successful Deployments 🚀',
-    date: 'Milestones',
+    url: '/assets/aistudio/IMGP1103_3b50d7c4.JPG',
+    caption: 'Special moments with Javed Mir & family ❤️',
+    date: 'Precious Memories',
   },
   {
     id: '3',
-    url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800',
-    caption: 'Inspiring Leadership & Collaboration 🌟',
-    date: 'Brotherhood',
+    url: '/assets/aistudio/IMGP1136_c2e8a834.JPG',
+    caption: 'Cherished family moments 🏡',
+    date: 'Family & Love',
   },
   {
     id: '4',
-    url: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=800',
-    caption: 'Celebrating Success & Future Visions ✨',
-    date: 'Happy Birthday',
+    url: '/assets/aistudio/20230422_080043_671617cb.jpg',
+    caption: 'Javed Mir with family and friends ✨',
+    date: 'April 2023',
   },
 ];
 
