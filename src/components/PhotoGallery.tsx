@@ -32,7 +32,7 @@ const DEFAULT_PHOTOS: MemoryPhoto[] = [
 
 export const PhotoGallery: React.FC = () => {
   const [photos, setPhotos] = useState<MemoryPhoto[]>(() => {
-    const saved = localStorage.getItem('javed_mir_gallery');
+    const saved = localStorage.getItem('javed_mir_gallery_v2');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -46,7 +46,7 @@ export const PhotoGallery: React.FC = () => {
   const [selectedPhoto, setSelectedPhoto] = useState<MemoryPhoto | null>(null);
 
   useEffect(() => {
-    localStorage.setItem('javed_mir_gallery', JSON.stringify(photos));
+    localStorage.setItem('javed_mir_gallery_v2', JSON.stringify(photos));
   }, [photos]);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
