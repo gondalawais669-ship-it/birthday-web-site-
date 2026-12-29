@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Camera, Upload, ZoomIn, X, Trash2, Sparkles } from 'lucide-react';
+import { Camera, Upload, ZoomIn, X, Trash2, Sparkles, Music } from 'lucide-react';
 import { MemoryPhoto } from '../types';
 import { soundManager } from '../utils/audio';
 
@@ -44,6 +44,7 @@ export const PhotoGallery: React.FC = () => {
   });
 
   const [selectedPhoto, setSelectedPhoto] = useState<MemoryPhoto | null>(null);
+  const [currentMusic, setCurrentMusic] = useState(soundManager.getCustomMusicName());
 
   useEffect(() => {
     localStorage.setItem('javed_mir_gallery_v2', JSON.stringify(photos));
@@ -72,6 +73,21 @@ export const PhotoGallery: React.FC = () => {
     });
   };
 
+  const handleMusicUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const result = event.target?.result as string;
+      if (result) {
+        soundManager.setCustomMusic(result, file.name);
+        setCurrentMusic(file.name);
+        soundManager.playMagicSparkle();
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
   const deletePhoto = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
     setPhotos((prev) => prev.filter((p) => p.id !== id));
@@ -84,19 +100,23 @@ export const PhotoGallery: React.FC = () => {
           <div className="text-center md:text-left space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#102B50] border border-[#D4AF37]/30 text-[#FFD700] text-xs font-semibold tracking-wider uppercase">
               <Camera className="w-3.5 h-3.5" />
-              <span>Memories & Moments</span>
+              <span>Memories & Music</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              Memories & Special Moments
+              Memories & Background Music
             </h2>
             <p className="text-slate-300 text-lg">
-              Explore memories or upload your own photographs to personalize the gallery!
+              Explore memories or upload your own photographs and background music from your PC!
             </p>
+            <div className="text-xs text-[#FFD700] bg-[#102B50]/60 border border-[#D4AF37]/30 px-3 py-1.5 rounded-xl inline-flex items-center gap-2">
+              <Music className="w-4 h-4 animate-pulse" />
+              <span>Current Background Track: <strong>{currentMusic}</strong></span>
+            </div>
           </div>
 
-          {/* Upload Button */}
-          <div>
-            <label className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#D4AF37] to-[#FFD700] text-[#050B1A] font-bold text-sm shadow-xl shadow-[#D4AF37]/30 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
+          {/* Upload Buttons */}
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#D4AF37] to-[#FFD700] text-[#050B1A] font-bold text-sm shadow-xl shadow-[#D4AF37]/30 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
               <Upload className="w-4 h-4" />
               <span>Upload Photos 📸</span>
               <input
@@ -104,6 +124,17 @@ export const PhotoGallery: React.FC = () => {
                 accept="image/*"
                 multiple
                 onChange={handleImageUpload}
+                className="hidden"
+              />
+            </label>
+
+            <label className="px-5 py-3 rounded-2xl bg-[#102B50] border border-[#D4AF37]/40 text-[#FFD700] font-bold text-sm shadow-xl hover:bg-[#102B50]/80 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
+              <Music className="w-4 h-4" />
+              <span>Upload Music 🎵</span>
+              <input
+                type="file"
+                accept="audio/*"
+                onChange={handleMusicUpload}
                 className="hidden"
               />
             </label>

@@ -1,9 +1,25 @@
-// Web Audio API synthesizer for celebratory chimes and birthday melodies
+// Audio manager for sound effects and background music (supports custom PC music uploads)
 
 class SoundManager {
   private ctx: AudioContext | null = null;
   private isMuted: boolean = false;
-  private bgmInterval: number | null = null;
+  private audioElement: HTMLAudioElement | null = null;
+  private customMusicName: string = 'Lights (Chosic Default)';
+
+  constructor() {
+    if (typeof window !== 'undefined') {
+      const savedMusic = localStorage.getItem('javed_mir_custom_music_url');
+      const savedName = localStorage.getItem('javed_mir_custom_music_name');
+      const audioSrc = savedMusic || '/public/assets/aistudio/Lights_chosic.com__870f0812.mp3';
+      if (savedName) {
+        this.customMusicName = savedName;
+      }
+
+      this.audioElement = new Audio(audioSrc);
+      this.audioElement.loop = true;
+      this.audioElement.volume = 0.5;
+    }
+  }
 
   private initContext() {
     if (!this.ctx) {
@@ -79,49 +95,40 @@ class SoundManager {
   public startBackgroundMusic() {
     if (this.isMuted) return;
     this.initContext();
-    if (this.bgmInterval) return;
-
-    // Gentle ambient celebratory chord progression loop
-    const chords = [
-      [261.63, 329.63, 392.00], // C major
-      [220.00, 261.63, 329.63], // A minor
-      [174.61, 220.00, 261.63], // F major
-      [196.00, 246.94, 293.66], // G major
-    ];
-
-    let chordIdx = 0;
-    this.bgmInterval = window.setInterval(() => {
-      if (this.isMuted || !this.ctx) return;
-      const chord = chords[chordIdx];
-      chord.forEach((freq, i) => {
-        try {
-          const osc = this.ctx!.createOscillator();
-          const gain = this.ctx!.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq * 0.5, this.ctx!.currentTime);
-
-          gain.gain.setValueAtTime(0.03, this.ctx!.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx!.currentTime + 2.5);
-
-          osc.connect(gain);
-          gain.connect(this.ctx!.destination);
-
-          osc.start(this.ctx!.currentTime + i * 0.1);
-          osc.stop(this.ctx!.currentTime + 2.5);
-        } catch {
-          // ignore
-        }
+    if (this.audioElement) {
+      this.audioElement.play().catch(() => {
+        // Autoplay policy prevented or user interaction needed
       });
-      chordIdx = (chordIdx + 1) % chords.length;
-    }, 3000);
+    }
   }
 
   public stopBackgroundMusic() {
-    if (this.bgmInterval) {
-      clearInterval(this.bgmInterval);
-      this.bgmInterval = null;
+    if (this.audioElement) {
+      this.audioElement.pause();
     }
+  }
+
+  public setCustomMusic(url: string, name: string) {
+    if (this.audioElement) {
+      this.audioElement.pause();
+    }
+    this.audioElement = new Audio(url);
+    this.audioElement.loop = true;
+    this.audioElement.volume = 0.5;
+    this.customMusicName = name;
+
+    localStorage.setItem('javed_mir_custom_music_url', url);
+    localStorage.setItem('javed_mir_custom_music_name', name);
+
+    if (!this.isMuted) {
+      this.audioElement.play().catch(() => {});
+    }
+  }
+
+  public getCustomMusicName(): string {
+    return this.customMusicName;
   }
 }
 
 export const soundManager = new SoundManager();
+
